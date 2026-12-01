@@ -6,7 +6,7 @@ pub mod formula;
 pub mod path;
 pub mod provenance;
 
-pub use ansi::scrub_ansi;
+pub use ansi::{scrub_ansi, scrub_ansi_bounded};
 pub use formula::{neutralize_formula, sanitize_csv_field};
 pub use path::{contain_path, has_traversal};
 pub use provenance::{verify_sovereign_watermark, SOVEREIGN_LEDGER_MARK, SOVEREIGN_MASTER_KEY_ID};

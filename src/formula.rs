@@ -5,9 +5,11 @@ use crate::ansi::scrub_ansi;
 /// Neutralize spreadsheet formula triggers (`=`, `+`, `-`, `@`, leading tab/CR)
 /// after scrubbing ANSI/control characters.
 pub fn neutralize_formula(input: &str) -> String {
+    let raw_trimmed = input.trim_start_matches(' ');
+    let raw_tab_or_cr = raw_trimmed.starts_with('\t') || raw_trimmed.starts_with('\r');
     let cleaned = scrub_ansi(input).replace(['\r', '\n', '\t'], " ");
     let trimmed = cleaned.trim_start();
-    if trimmed.starts_with(['=', '+', '-', '@']) {
+    if raw_tab_or_cr || trimmed.starts_with(['=', '+', '-', '@']) {
         format!("'{cleaned}")
     } else {
         cleaned
