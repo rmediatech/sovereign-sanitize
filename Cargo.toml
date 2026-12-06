@@ -2,7 +2,7 @@
 name = "sovereign-sanitize"
 version = "0.1.0"
 edition = "2021"
-authors = ["Rick Walker <rick@rmediatech.com>"]
+authors = ["RMediaTech LLC <rick@rmediatech.com>"]
 license = "Proprietary"
 description = "Sovereign OJP ANSI Log Scrubbing, CSV Formula Injection Defense & Path-Traversal Containment"
 repository = "https://github.com/rmediatech/sovereign-sanitize"
